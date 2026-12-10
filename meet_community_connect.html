@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Meet | Community Connect — UX Case Study</title>
+<link rel="icon" href="assets/home/srulik-mark.webp"/>
+<link rel="stylesheet" href="assets/css/portfolio.css"/>
+<style>
+:root{--ink:#19171c;--muted:#625e67;--line:#e9e5ed;--soft:#f7f4fa;--purple:#8e4de6;--purple-dark:#7134c7;--lav:#f0e7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 Inter,Arial,sans-serif}
+a{color:inherit}.wrap{width:min(1060px,calc(100% - 40px));margin:auto}
+.back{display:inline-block;margin:24px 0 16px;text-decoration:none;color:var(--muted);font-size:14px}
+.hero{min-height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:center;padding:clamp(54px,8vh,100px) 0}.hero-layout{display:grid;grid-template-columns:1fr 300px;gap:46px;align-items:center}.hero-copy{min-width:0}.phone-card{width:100%;max-width:270px;justify-self:center;padding:11px;border-radius:38px;background:linear-gradient(145deg,#55545a,#17171a 30%,#303035 70%,#09090a);box-shadow:0 18px 38px #211a2d33,inset 0 0 0 1px #777}.phone-screen{position:relative;overflow:hidden;border-radius:28px;background:#090909;aspect-ratio:9/16;border:2px solid #111}.phone-screen video{display:block;width:100%;height:100%;object-fit:cover;background:#090909}.phone-camera{position:absolute;z-index:2;top:7px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#151c2a;box-shadow:0 0 0 2px #25252a}.phone-home{width:29px;height:29px;border:2px solid #777;border-radius:50%;margin:8px auto 0;background:#222}.phone-caption{text-align:center;color:#6b6570;font-size:11px;margin-top:9px}.eyebrow,.section-no,.label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+h1{font-size:clamp(42px,7vw,72px);line-height:.98;letter-spacing:-.055em;margin:12px 0}
+.subtitle{font-size:clamp(18px,2.4vw,23px);line-height:1.45;color:#514c56;max-width:740px;margin:12px 0 22px}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--purple);color:#fff;text-decoration:none;border-radius:8px;padding:13px 20px;font-weight:700;font-size:14px;box-shadow:0 5px 14px #8e4de633;transition:.2s}
+.cta:hover{background:var(--purple-dark);transform:translateY(-1px)}
+.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.hero-meta div{border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:#49444e}
+.hero-meta b{display:block;color:var(--ink);font-size:13px}
+body > nav{position:sticky;top:var(--site-header-h,0px);z-index:5;background:#ffffffed;backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.navinner{display:flex;gap:23px;overflow-x:auto;white-space:nowrap;padding:12px 0}
+.navinner a{font-size:12px;text-decoration:none;color:#5e5863}.navinner a:hover{color:var(--purple)}
+section{min-height:100svh;display:flex;align-items:center;padding:clamp(64px,9vh,112px) 0;border-bottom:1px solid var(--line)}
+.section-no{display:block;margin-bottom:7px}h2{font-size:clamp(27px,4vw,38px);line-height:1.1;letter-spacing:-.035em;margin:0 0 20px}
+h3{font-size:19px;line-height:1.25;margin:5px 0 8px}
+.overview-lines{display:grid;gap:0;max-width:820px}.overview-lines p{margin:0;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.overview-lines p:last-child{border:0}
+.problem-solution{display:grid;grid-template-columns:1fr 1fr;gap:18px}.text-panel{padding:20px 22px;background:var(--soft);border-radius:12px}.text-panel p{margin:4px 0 0;color:#49444e}
+.persona{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:stretch}
+.portrait{width:100%;height:100%;min-height:220px;object-fit:cover;object-position:center;border-radius:12px;background:var(--lav)}
+.persona-copy{border:1px solid var(--line);border-radius:12px;padding:22px}
+.persona-copy p{margin:8px 0;color:#4f4a54}.persona-copy strong{color:var(--ink)}
+.decision{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:24px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px;margin:16px 0;background:#fff;box-shadow:0 5px 18px #24163308}
+.decision-copy{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}.decision-num{font-size:24px;font-weight:750;color:var(--purple);line-height:1.2;padding-top:2px}.decision-copy h3{margin:0 0 7px}.decision p{margin:5px 0 12px;color:#514c56}.asset-link{display:inline-block;color:var(--purple-dark);font-weight:700;font-size:14px;text-decoration:none}
+.asset-link:hover{text-decoration:underline}.asset-preview{display:block;width:100%;margin:0;border-radius:9px;border:1px solid var(--line);background:#faf9fb;overflow:hidden}.asset-preview img{display:block;width:100%;max-height:330px;height:auto;object-fit:contain;image-rendering:auto}.asset-preview.portrait-preview img{max-height:330px}.asset-note{font-size:12px;color:var(--muted);margin:7px 0 0}
+.video-wrap{margin-top:26px}.video-wrap video{display:block;width:100%;max-height:650px;background:#17131e;border-radius:12px}
+.video-caption{font-size:13px;color:var(--muted);margin-top:8px}
+.conclusion{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center}
+.conclusion p{font-size:18px;line-height:1.5;margin:0;color:#45404a}
+.conclusion img{width:100%;height:240px;object-fit:cover;border-radius:12px}
+.next-list{margin:0;padding-left:21px;max-width:800px}.next-list li{padding:5px 0;color:#49444e}
+footer:not(.site-footer){padding:27px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:700px){.hero{min-height:calc(100svh - 58px);padding:48px 0 58px}section{min-height:100svh;padding:64px 0}.hero-layout{grid-template-columns:1fr;gap:28px}.phone-card{width:210px}.hero-meta{grid-template-columns:1fr;gap:8px}.problem-solution,.persona,.conclusion{grid-template-columns:1fr}.portrait{height:250px;min-height:0;object-position:center 35%}.navinner{gap:17px}section{padding:43px 0}.decision{grid-template-columns:1fr;gap:15px}.decision-copy{grid-template-columns:38px 1fr}.asset-preview img{max-height:300px}}
+
+.overview-problem{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.carousel-shell{position:relative}.carousel-track{display:flex;overflow:hidden;scroll-behavior:smooth;scroll-snap-type:x mandatory;border-radius:14px}.carousel-slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}.carousel-controls{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px}.carousel-btn{border:1px solid var(--line);background:#fff;border-radius:999px;width:42px;height:42px;font-size:20px;cursor:pointer;color:var(--ink)}.carousel-btn:hover{border-color:var(--purple);color:var(--purple)}.carousel-count{align-self:center;color:var(--muted);font-size:12px;margin-right:auto}
+.conclusion{min-height:230px;display:flex;align-items:center;padding:30px;background:var(--soft);border-radius:14px}.conclusion p{font-size:20px;line-height:1.55;margin:0;color:#45404a;max-width:760px}.next-panel{padding:25px 30px;border:1px solid var(--line);border-radius:14px;background:#fff}.go-top-wrap{display:flex;justify-content:flex-end;padding:16px 0 0}.go-top{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--purple-dark);font-weight:700;font-size:13px}.go-top span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;font-size:18px}
+.phone-card{padding:11px;border-radius:38px}.phone-screen{position:relative;overflow:hidden;border-radius:28px;background:#090909;aspect-ratio:9/16;border:2px solid #111}.phone-screen video{display:block;width:100%;height:100%;object-fit:cover;background:#090909}.phone-home,.phone-caption{display:none}
+@media(max-width:700px){.overview-problem{grid-template-columns:1fr;gap:24px}}
+</style>
+<script src="assets/js/portfolio.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/home/srulik-mark.webp" width="34" height="34" alt=""> <span>Srulik Shriki</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#projects">Work</a>
+      <a href="index.html#about">About</a>
+      <a class="contact" href="mailto:ishriki@emich.edu">Contact</a>
+    </nav>
+  </div>
+</header>
+<header class="wrap">
+<a class="back" href="index.html">← Selected work</a>
+<div class="hero">
+<div class="hero-layout">
+<div class="hero-copy">
+<div class="eyebrow">UX / UI Design · Mobile App Concept</div>
+<h1>Meet<br/>Community Connect</h1>
+<p class="subtitle">A mobile app concept that helps people who are new to a city discover local groups, explore events, and take a first step toward community.</p>
+<a class="cta" href="./gallery/app.mp4" rel="noopener" target="_blank">Find a new Group for Maya in less than 5 minutes</a>
+</div>
+<div aria-label="Smartphone frame playing the Meet app video" class="phone-card"><div class="phone-screen"><span aria-hidden="true" class="phone-camera"></span><video aria-label="Meet app preview video" autoplay="True" loop="True" muted="True" playsinline="True" preload="auto"><source src="./gallery/app.mp4" type="video/mp4"/></video></div></div>
+</div>
+<div class="hero-meta">
+<div><b>Role</b>UX/UI design · Research · Visual design</div>
+<div><b>Platform</b>Mobile application</div>
+<div><b>Audience</b>Young professionals new to a city</div>
+</div>
+</div>
+</header>
+<nav><div class="wrap navinner">
+<a href="#overview">Overview</a><a href="#persona">Discovery &amp; Persona</a><a href="#decisions">Design Decisions</a><a href="#conclusion">Conclusion &amp; Next Steps</a>
+</div></nav>
+<main id="main" tabindex="-1">
+<section id="overview"><div class="wrap"><span class="section-no">01 / OVERVIEW</span><div class="overview-problem"><div class="overview-col"><h2>Overview</h2><div class="overview-lines">
+<p><b>Goal:</b> Help people discover and join local communities.</p>
+<p><b>Approach:</b> Browse groups by interest, review event details, and RSVP.</p>
+<p><b>Outcome:</b> A mobile app concept connecting group discovery to event registration.</p>
+</div></div><div class="problem-col"><h2>Problem &amp; Solution</h2><div class="problem-solution">
+<div class="text-panel"><div class="label">Problem</div><p>New residents struggle to find relevant local community groups.</p></div>
+<div class="text-panel"><div class="label">Solution</div><p>Make local groups easier to discover, filter, and join through a simple mobile experience.</p></div>
+</div></div></div></div></section>
+
+<section id="persona"><div class="wrap">
+<span class="section-no">02 / DISCOVERY &amp; USER PERSONA</span><h2>Meet Maya</h2>
+<div class="persona">
+<img alt="Maya, the Meet app user persona" class="portrait" src="./gallery/maya.jpg"/>
+<div class="persona-copy">
+<div class="label">User persona</div>
+<h3>Maya, 29 · Recently moved to Ann Arbor</h3>
+<p><strong>Background:</strong> Recently moved to Ann Arbor, Michigan, and lives alone.</p>
+<p><strong>Goal:</strong> Find Israeli or Hebrew-speaking community events and meet people with shared interests.</p>
+<p><strong>Frustration:</strong> She feels isolated and doesn't know where to find a relevant community; Facebook groups feel cluttered.</p>
+</div>
+</div>
+</div></section>
+<section id="decisions"><div class="wrap"><span class="section-no">03 / DESIGN DECISIONS</span><h2>From structure to a connected experience</h2><div class="carousel-shell" data-carousel="design"><div class="carousel-track"><div class="carousel-slide"><div class="decision">
+<div class="decision-copy"><div class="decision-num">01</div><div>
+<h3>Build the flow before the interface</h3>
+<p>Explore the early mobile structure, from Home and Browse through Details, Action, and Confirmation.</p>
+<a class="asset-link" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/low_fidelity_wireframes.png" rel="noopener" target="_blank">View low-fidelity wireframes ↗</a>
+</div></div>
+<a class="asset-preview" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/low_fidelity_wireframes.png" rel="noopener" target="_blank"><img alt="Original Meet low-fidelity mobile wireframes showing the Home to Browse to Details to Action to Confirmation flow" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/low_fidelity_wireframes.png"/></a>
+</div></div><div class="carousel-slide"><div class="decision">
+<div class="decision-copy"><div class="decision-num">02</div><div>
+<h3>Define reusable UI components</h3>
+<p>Document the mobile frames, status bar, buttons, icons, bottom navigation, and typography standards.</p>
+<a class="asset-link" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/figma_design_assets.png" rel="noopener" target="_blank">View design assets ↗</a>
+</div></div>
+<a class="asset-preview portrait-preview" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/figma_design_assets.png" rel="noopener" target="_blank"><img alt="Original Meet Figma design asset specifications for frames, status bar, buttons, navigation, icons, and typography" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/figma_design_assets.png"/></a>
+</div></div><div class="carousel-slide"><div class="decision">
+<div class="decision-copy"><div class="decision-num">03</div><div>
+<h3>Explore two prototype paths</h3>
+<p>Compare two ways to move from group discovery to event details, RSVP, and confirmation.</p>
+<a class="asset-link" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/step_6%20-%20prototype_2_options.png" rel="noopener" target="_blank">View prototype options ↗</a>
+</div></div>
+<a class="asset-preview" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/step_6%20-%20prototype_2_options.png" rel="noopener" target="_blank"><img alt="Original Meet prototype showing two mobile navigation options from landing page to RSVP confirmation" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/step_6%20-%20prototype_2_options.png"/></a>
+</div></div><div class="carousel-slide"><div class="decision">
+<div class="decision-copy"><div class="decision-num">04</div><div>
+<h3>Refine the entry point</h3>
+<p>Move the original homepage to a landing page, creating a clearer transition from app introduction to browsing local groups and registering for an event.</p>
+</div></div>
+<div class="asset-preview"><img alt="Original Meet app landing visual with purple smiling balloons" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/meet2.jpg"/></div>
+</div></div></div><div class="carousel-controls"><span aria-live="polite" class="carousel-count">1 / 4</span><button aria-label="Previous design decision" class="carousel-btn" data-prev="" type="button">‹</button><button aria-label="Next design decision" class="carousel-btn" data-next="" type="button">›</button></div></div></div></section>
+
+
+
+<section id="conclusion"><div class="wrap"><span class="section-no">04 / CONCLUSION &amp; NEXT STEPS</span><h2>Conclusion &amp; Next Steps</h2><div class="carousel-shell" data-carousel="closing"><div class="carousel-track"><div class="carousel-slide"><div class="conclusion"><p>Meet turns the challenge of finding community in a new city into a simple journey: discover a group, explore an event, and RSVP.</p></div></div><div class="carousel-slide"><div class="next-panel"><div class="label">Next steps</div><h3>Validate the experience with real users</h3><ul class="next-list"><li>Test whether new residents can find a relevant group quickly.</li><li>Observe users completing the event details and RSVP flow.</li><li>Compare the two prototype paths and identify the clearer navigation.</li><li>Validate reminders, saved groups, accessibility, and local event information.</li></ul></div></div></div><div class="carousel-controls"><span aria-live="polite" class="carousel-count">1 / 2</span><button aria-label="Previous slide" class="carousel-btn" data-prev="" type="button">‹</button><button aria-label="Next slide" class="carousel-btn" data-next="" type="button">›</button></div></div></div></section></main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Srulik Shriki <span class="footer-role">· UX/UI Design</span></span>
+    <nav aria-label="Footer">
+      <a href="mailto:ishriki@emich.edu">Email</a><a href="https://www.linkedin.com/in/srulik-shriki-858525204/">LinkedIn</a><a href="https://canva.link/a8y5xgrq3ih2tl9">Résumé</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </nav>
+  </div>
+</footer>
+<script>
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+  const syncHeaderHeight = () => {
+    const { position } = getComputedStyle(siteHeader);
+    const height = (position === 'sticky' || position === 'fixed') ? Math.ceil(siteHeader.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--site-header-h', `${height}px`);
+  };
+  syncHeaderHeight();
+  new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+  window.addEventListener('resize', syncHeaderHeight);
+}
+document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+  const track = carousel.querySelector('.carousel-track');
+  const slides = Array.from(track.children);
+  const count = carousel.querySelector('.carousel-count');
+  let index = 0;
+  const update = () => { track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' }); count.textContent = `${index + 1} / ${slides.length}`; };
+  carousel.querySelector('[data-prev]').addEventListener('click', () => { index = (index - 1 + slides.length) % slides.length; update(); });
+  carousel.querySelector('[data-next]').addEventListener('click', () => { index = (index + 1) % slides.length; update(); });
+  track.addEventListener('scroll', () => { const nearest = slides.reduce((best, slide, i) => Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? i : best, 0); index = nearest; count.textContent = `${index + 1} / ${slides.length}`; }, { passive: true });
+});</script></body></html>
