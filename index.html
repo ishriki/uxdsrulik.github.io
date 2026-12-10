@@ -113,13 +113,16 @@
     }
 
 .community-project .project-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
     }
 
     .community-project .project-preview.no-frame {
-      width: 100%;
-      height: 100%;
-      margin: 0;
+      width: min(52%, 440px);
+      height: auto;
+      margin: 0 auto;
       padding: 0;
       background: transparent;
       border: none;
@@ -134,10 +137,10 @@
     .community-project .project-preview.no-frame video {
       display: block;
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: clamp(280px, 34vw, 420px);
       object-fit: contain;
-      transform: scale(1.15);
-      transform-origin: center center;
+      transform: none;
       border-radius: 0;
       background: transparent;
     }
