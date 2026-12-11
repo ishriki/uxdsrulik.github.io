@@ -11,7 +11,11 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 Inter,Arial,sans-serif}
 a{color:inherit}.wrap{width:min(1060px,calc(100% - 40px));margin:auto}
 .back{display:inline-block;margin:24px 0 16px;text-decoration:none;color:var(--muted);font-size:14px}
-.hero{min-height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:center;padding:clamp(54px,8vh,100px) 0}.hero-layout{display:grid;grid-template-columns:1fr 320px;gap:46px;align-items:center}.hero-copy{min-width:0}.hero-video{width:100%;justify-self:center}.hero-video video{display:block;width:100%;height:auto;object-fit:contain;background:transparent}.eyebrow,.section-no,.label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.hero{min-height:calc(100svh - 58px);display:flex;flex-direction:column;justify-content:center;padding:clamp(54px,8vh,100px) 0}.hero-layout{display:grid;grid-template-columns:1fr 320px;gap:46px;align-items:center}.hero-copy{min-width:0}
+.hero-video{position:relative;width:100%;justify-self:center;overflow:hidden;border-radius:16px}
+.hero-video video{display:block;width:100%;height:auto;object-fit:contain;background:transparent}
+.feedback-ribbon{position:absolute;top:50%;left:-18%;width:136%;transform:translateY(-50%) rotate(-14deg);background:rgba(142,77,230,.92);color:#fff;text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;box-shadow:0 6px 18px rgba(25,23,28,.22);border-block:1px solid rgba(255,255,255,.35);pointer-events:none;z-index:2}
+.eyebrow,.section-no,.label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
 h1{font-size:clamp(42px,7vw,72px);line-height:.98;letter-spacing:-.055em;margin:12px 0}
 .subtitle{font-size:clamp(18px,2.4vw,23px);line-height:1.45;color:#514c56;max-width:740px;margin:12px 0 22px}
 .cta{display:inline-flex;align-items:center;justify-content:center;background:var(--purple);color:#fff;text-decoration:none;border-radius:8px;padding:13px 20px;font-weight:700;font-size:14px;box-shadow:0 5px 14px #8e4de633;transition:.2s}
@@ -25,27 +29,43 @@ body > nav{position:sticky;top:var(--site-header-h,0px);z-index:5;background:#ff
 section{min-height:100svh;display:flex;align-items:center;padding:clamp(64px,9vh,112px) 0;border-bottom:1px solid var(--line)}
 .section-no{display:block;margin-bottom:7px}h2{font-size:clamp(27px,4vw,38px);line-height:1.1;letter-spacing:-.035em;margin:0 0 20px}
 h3{font-size:19px;line-height:1.25;margin:5px 0 8px}
-.overview-lines{display:grid;gap:0;max-width:820px}.overview-lines p{margin:0;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.overview-lines p:last-child{border:0}
-.problem-solution{display:grid;grid-template-columns:1fr 1fr;gap:18px}.text-panel{padding:20px 22px;background:var(--soft);border-radius:12px}.text-panel p{margin:4px 0 0;color:#49444e}
+.overview-lines{display:grid;gap:0;max-width:820px}.overview-lines p{margin:0;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.4px}.overview-lines p:last-child{border:0}
+.problem-solution{display:grid;grid-template-columns:1fr 1fr;gap:18px}.text-panel{padding:20px 22px;background:var(--soft);border-radius:12px}.text-panel p{margin:4px 0 0;color:#49444e;font-size:14.4px}
 .persona{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:stretch}
 .portrait{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:center top;border-radius:12px;background:var(--lav)}
 .persona-copy{border:1px solid var(--line);border-radius:12px;padding:22px}
-.persona-copy p{margin:8px 0;color:#4f4a54}.persona-copy strong{color:var(--ink)}
-.decision{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:24px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px;margin:16px 0;background:#fff;box-shadow:0 5px 18px #24163308}
-.decision-copy{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}.decision-num{font-size:24px;font-weight:750;color:var(--purple);line-height:1.2;padding-top:2px}.decision-copy h3{margin:0 0 7px}.decision p{margin:5px 0 12px;color:#514c56}.asset-link{display:inline-block;color:var(--purple-dark);font-weight:700;font-size:14px;text-decoration:none}
-.asset-link:hover{text-decoration:underline}.asset-preview{display:block;width:100%;margin:0;border-radius:9px;border:1px solid var(--line);background:#faf9fb;overflow:hidden}.asset-preview img{display:block;width:100%;max-height:330px;height:auto;object-fit:contain;image-rendering:auto}.asset-preview.portrait-preview img{max-height:330px}.asset-note{font-size:12px;color:var(--muted);margin:7px 0 0}
-.video-wrap{margin-top:26px}.video-wrap video{display:block;width:100%;max-height:650px;background:#17131e;border-radius:12px}
-.video-caption{font-size:13px;color:var(--muted);margin-top:8px}
-.conclusion{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center}
-.conclusion p{font-size:18px;line-height:1.5;margin:0;color:#45404a}
-.conclusion img{width:100%;height:240px;object-fit:cover;border-radius:12px}
-.next-list{margin:0;padding-left:21px;max-width:800px}.next-list li{padding:5px 0;color:#49444e}
+.persona-copy p{margin:8px 0;color:#4f4a54;font-size:14.4px}.persona-copy strong{color:var(--ink)}
+.decision{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);gap:26px;align-items:center;min-height:460px;padding:24px;border:1px solid var(--line);border-radius:14px;margin:16px 0;background:#fff;box-shadow:0 5px 18px #24163308}
+.decision-copy{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}.decision-num{font-size:24px;font-weight:750;color:var(--purple);line-height:1.2;padding-top:2px}.decision-copy h3{margin:0 0 8px}.decision p{margin:5px 0 14px;color:#514c56;font-size:14.4px}.asset-link{display:inline-block;color:var(--purple-dark);font-weight:700;font-size:14px;text-decoration:none}
+.asset-link:hover{text-decoration:underline}
+.asset-preview{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:420px;margin:0;padding:12px;border-radius:9px;border:1px solid var(--line);background:#faf9fb;overflow:hidden}
+.asset-preview img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;image-rendering:auto}
+.asset-preview.portrait-preview img{max-height:100%}
+.zoom-trigger{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(25,23,28,.12);transition:.2s}
+.zoom-trigger:hover{border-color:var(--purple);color:var(--purple);transform:translateY(-1px)}
+.zoom-trigger svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(25,23,28,.85);backdrop-filter:blur(6px)}
+.lightbox.is-open{display:flex}
+.lightbox-dialog{position:relative;max-width:min(1100px,94vw);max-height:90vh;background:#fff;border-radius:14px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center}
+.lightbox-dialog img{max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:8px}
+.lightbox-bar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.lightbox-close{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.lightbox-close:hover{border-color:var(--purple);color:var(--purple)}
+.prototype-stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.prototype-copy p{margin:8px 0 16px;color:#49444e;font-size:14.4px;max-width:540px}
+.prototype-player{width:100%;max-width:300px;justify-self:center;border-radius:16px;overflow:hidden;background:#17131e;box-shadow:0 12px 30px rgba(25,23,28,.16)}
+.prototype-player video{display:block;width:100%;height:auto}
+.conclusion{min-height:230px;display:flex;align-items:center;padding:34px;background:var(--soft);border-radius:14px;border:1px solid var(--line)}.conclusion p{font-size:18px;line-height:1.6;margin:0;color:#45404a;max-width:780px}
+.next-panel{padding:28px 30px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.next-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;max-width:860px}
+.next-list li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#faf9fb;color:#49444e;font-size:14.4px}
+.step-icon{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--lav);color:var(--purple-dark)}
+.step-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 footer:not(.site-footer){padding:27px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:700px){.hero{min-height:calc(100svh - 58px);padding:48px 0 58px}section{min-height:100svh;padding:64px 0}.hero-layout{grid-template-columns:1fr;gap:28px}.hero-video{max-width:280px}.hero-meta{grid-template-columns:1fr;gap:8px}.problem-solution,.persona,.conclusion{grid-template-columns:1fr}.portrait{height:340px;min-height:0;object-position:center 25%}.navinner{gap:17px}section{padding:43px 0}.decision{grid-template-columns:1fr;gap:15px}.decision-copy{grid-template-columns:38px 1fr}.asset-preview img{max-height:300px}}
+@media(max-width:700px){.hero{min-height:calc(100svh - 58px);padding:48px 0 58px}section{min-height:100svh;padding:64px 0}.hero-layout,.prototype-stage{grid-template-columns:1fr;gap:28px}.hero-video,.prototype-player{max-width:280px}.hero-meta{grid-template-columns:1fr;gap:8px}.problem-solution,.persona{grid-template-columns:1fr}.portrait{height:340px;min-height:0;object-position:center 25%}.navinner{gap:17px}section{padding:43px 0}.decision{grid-template-columns:1fr;gap:15px;min-height:0}.decision-copy{grid-template-columns:38px 1fr}.asset-preview{height:320px}}
 
 .overview-problem{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .carousel-shell{position:relative}.carousel-track{display:flex;overflow:hidden;scroll-behavior:smooth;scroll-snap-type:x mandatory;border-radius:14px}.carousel-slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}.carousel-controls{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px}.carousel-btn{border:1px solid var(--line);background:#fff;border-radius:999px;width:42px;height:42px;font-size:20px;cursor:pointer;color:var(--ink)}.carousel-btn:hover{border-color:var(--purple);color:var(--purple)}.carousel-count{align-self:center;color:var(--muted);font-size:12px;margin-right:auto}
-.conclusion{min-height:230px;display:flex;align-items:center;padding:30px;background:var(--soft);border-radius:14px}.conclusion p{font-size:20px;line-height:1.55;margin:0;color:#45404a;max-width:760px}.next-panel{padding:25px 30px;border:1px solid var(--line);border-radius:14px;background:#fff}.go-top-wrap{display:flex;justify-content:flex-end;padding:16px 0 0}.go-top{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--purple-dark);font-weight:700;font-size:13px}.go-top span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;font-size:18px}
 @media(max-width:700px){.overview-problem{grid-template-columns:1fr;gap:24px}}
 </style>
 <script src="assets/js/portfolio.js" defer></script>
@@ -70,9 +90,12 @@ footer:not(.site-footer){padding:27px 0;color:var(--muted);font-size:12px}.foot{
 <div class="eyebrow">UX / UI Design · Mobile App Concept</div>
 <h1>Meet<br/>Community Connect</h1>
 <p class="subtitle">A mobile app concept that helps people who are new to a city discover local groups, explore events, and take a first step toward community.</p>
-<a class="cta" href="./gallery/app.mp4" rel="noopener" target="_blank">Find a new Group for Maya in less than 5 minutes</a>
+<a class="cta" href="./gallery/App_after_feedback.mp4" rel="noopener" target="_blank">Find a new Group for Maya in less than 5 minutes</a>
 </div>
-<div class="hero-video"><video aria-label="Meet app preview video" autoplay loop muted playsinline preload="auto"><source src="./gallery/app.mp4" type="video/mp4"/></video></div>
+<div class="hero-video">
+  <div class="feedback-ribbon">Feedback is Needed</div>
+  <video aria-label="Meet initial app preview video" autoplay loop muted playsinline preload="auto"><source src="./gallery/app.mp4" type="video/mp4"/></video>
+</div>
 </div>
 <div class="hero-meta">
 <div><b>Role</b>UX/UI design · Research · Visual design</div>
@@ -82,7 +105,7 @@ footer:not(.site-footer){padding:27px 0;color:var(--muted);font-size:12px}.foot{
 </div>
 </header>
 <nav><div class="wrap navinner">
-<a href="#overview">Overview</a><a href="#persona">Discovery &amp; Persona</a><a href="#decisions">Design Decisions</a><a href="#conclusion">Conclusion &amp; Next Steps</a>
+<a href="#overview">Overview</a><a href="#persona">Discovery &amp; Persona</a><a href="#decisions">Design Decisions</a><a href="#prototype">See the Prototype</a><a href="#conclusion">Conclusion</a><a href="#next-steps">Next Steps</a>
 </div></nav>
 <main id="main" tabindex="-1">
 <section id="overview"><div class="wrap"><span class="section-no">01 / OVERVIEW</span><div class="overview-problem"><div class="overview-col"><h2>Overview</h2><div class="overview-lines">
@@ -107,6 +130,7 @@ footer:not(.site-footer){padding:27px 0;color:var(--muted);font-size:12px}.foot{
 </div>
 </div>
 </div></section>
+
 <section id="decisions"><div class="wrap"><span class="section-no">03 / DESIGN DECISIONS</span><h2>From structure to a connected experience</h2><div class="carousel-shell" data-carousel="design"><div class="carousel-track"><div class="carousel-slide"><div class="decision">
 <div class="decision-copy"><div class="decision-num">01</div><div>
 <h3>Build the flow before the interface</h3>
@@ -120,31 +144,67 @@ footer:not(.site-footer){padding:27px 0;color:var(--muted);font-size:12px}.foot{
 <p>Document the mobile frames, status bar, buttons, icons, bottom navigation, and typography standards.</p>
 <a class="asset-link" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/figma_design_assets.png" rel="noopener" target="_blank">View design assets ↗</a>
 </div></div>
-<a class="asset-preview portrait-preview" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/figma_design_assets.png" rel="noopener" target="_blank"><img alt="Original Meet Figma design asset specifications for frames, status bar, buttons, navigation, icons, and typography" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/figma_design_assets.png"/></a>
+<div class="asset-preview portrait-preview">
+  <img alt="Original Meet Figma design asset specifications for frames, status bar, buttons, navigation, icons, and typography" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/figma_design_assets.png"/>
+  <button type="button" class="zoom-trigger" data-zoom-src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/figma_design_assets.png" data-zoom-alt="Original Meet Figma design asset specifications" aria-label="Enlarge reusable UI components image">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+    <span>Enlarge</span>
+  </button>
+</div>
 </div></div><div class="carousel-slide"><div class="decision">
 <div class="decision-copy"><div class="decision-num">03</div><div>
 <h3>Explore two prototype paths</h3>
 <p>Compare two ways to move from group discovery to event details, RSVP, and confirmation.</p>
-<a class="asset-link" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/step_6%20-%20prototype_2_options.png" rel="noopener" target="_blank">View prototype options ↗</a>
+<a class="asset-link" href="./gallery/prototype_correction.png" rel="noopener" target="_blank">View updated prototype flow ↗</a>
 </div></div>
-<a class="asset-preview" href="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/step_6%20-%20prototype_2_options.png" rel="noopener" target="_blank"><img alt="Original Meet prototype showing two mobile navigation options from landing page to RSVP confirmation" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/step_6%20-%20prototype_2_options.png"/></a>
+<a class="asset-preview" href="./gallery/prototype_correction.png" rel="noopener" target="_blank"><img alt="Updated Meet prototype flow after feedback showing two mobile navigation options from onboarding to RSVP confirmation" src="./gallery/prototype_correction.png"/></a>
 </div></div><div class="carousel-slide"><div class="decision">
 <div class="decision-copy"><div class="decision-num">04</div><div>
 <h3>Refine the entry point</h3>
 <p>Separated the introductory welcome screen from the main group feed, creating a clearer transition from onboarding and sign-up to browsing local groups and registering for an event.</p>
 </div></div>
-<div class="asset-preview"><img alt="Meet welcome screen and main group feed entry point comparison" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/meet2.jpg"/></div>
+<div class="asset-preview portrait-preview"><img alt="Meet onboarding screen before feedback showing initial welcome screen layout" src="./gallery/Onboarding_page_Before.png"/></div>
 </div></div><div class="carousel-slide"><div class="decision">
 <div class="decision-copy"><div class="decision-num">05</div><div>
-<h3>Iterate on navigation hierarchy</h3>
+<h3>Performed rounds of improvements to the navigation hierarchy based on feedback</h3>
 <p>Based on UI feedback, removed the bottom navigation bar from the welcome and authentication screens to eliminate dead-end tabs, displaying it only after the user logs into the main feed.</p>
 </div></div>
-<div class="asset-preview"><img alt="Before and after comparison showing the removal of the bottom navigation bar from the Meet welcome screen" src="https://ishriki.github.io/sruliks_portfolio.github.io/gallery/meet2.jpg"/></div>
+<div class="asset-preview portrait-preview"><img alt="Updated Meet onboarding screen after feedback without bottom navigation bar" src="./gallery/onboarding_page_after_feedback.png"/></div>
 </div></div></div><div class="carousel-controls"><span aria-live="polite" class="carousel-count">1 / 5</span><button aria-label="Previous design decision" class="carousel-btn" data-prev="" type="button">‹</button><button aria-label="Next design decision" class="carousel-btn" data-next="" type="button">›</button></div></div></div></section>
 
+<section id="prototype"><div class="wrap"><span class="section-no">04 / SEE THE PROTOTYPE</span><h2>Interactive Flow in Action</h2><div class="prototype-stage">
+<div class="prototype-copy">
+<div class="label">Figma Prototype · Post-Feedback Iteration</div>
+<h3>Following Maya's journey from onboarding to RSVP</h3>
+<p>Created in Figma and tailored to Maya's interests, this updated prototype demonstrates the refined onboarding flow, group discovery, and event registration experience after incorporating UI feedback.</p>
+<a class="cta" href="./gallery/App_after_feedback.mp4" rel="noopener" target="_blank">Open prototype video in full screen ↗</a>
+</div>
+<div class="prototype-player">
+<video aria-label="Meet updated Figma prototype video showing Maya's journey" controls loop muted playsinline preload="metadata"><source src="./gallery/App_after_feedback.mp4" type="video/mp4"/></video>
+</div>
+</div></div></section>
 
+<section id="conclusion"><div class="wrap"><span class="section-no">05 / CONCLUSION</span><h2>Conclusion</h2><div class="conclusion"><p>Meet app turns the challenge of finding community in a new city into a simple journey: discover a group, explore an event, and RSVP.</p></div></div></section>
 
-<section id="conclusion"><div class="wrap"><span class="section-no">04 / CONCLUSION &amp; NEXT STEPS</span><h2>Conclusion &amp; Next Steps</h2><div class="carousel-shell" data-carousel="closing"><div class="carousel-track"><div class="carousel-slide"><div class="conclusion"><p>Meet turns the challenge of finding community in a new city into a simple journey: discover a group, explore an event, and RSVP.</p></div></div><div class="carousel-slide"><div class="next-panel"><div class="label">Next steps</div><h3>Validate the experience with real users</h3><ul class="next-list"><li>Test whether new residents can find a relevant group quickly.</li><li>Observe users completing the event details and RSVP flow.</li><li>Compare the two prototype paths and identify the clearer navigation.</li><li>Validate reminders, saved groups, accessibility, and local event information.</li></ul></div></div></div><div class="carousel-controls"><span aria-live="polite" class="carousel-count">1 / 2</span><button aria-label="Previous slide" class="carousel-btn" data-prev="" type="button">‹</button><button aria-label="Next slide" class="carousel-btn" data-next="" type="button">›</button></div></div></div></section></main>
+<section id="next-steps"><div class="wrap"><span class="section-no">06 / NEXT STEPS</span><h2>Next Steps</h2><div class="next-panel"><div class="label">Roadmap &amp; Validation</div><h3>Where Meet goes from here</h3><ul class="next-list">
+<li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span>Refining the prototype view to a higher fidelity.</span></li>
+<li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Expanding types of groups.</span></li>
+<li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg></span><span>Adding a UI that links the app to the user's calendar to RSVP on the user's device.</span></li>
+<li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span>Collect local events and link them to the app calendar; this will need to be a maintenance part of the app's updates.</span></li>
+<li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Conduct a user experience session with several candidates and get feedback about accomplishing registration, viewing the group of interest, and RSVPing for a local event.</span></li>
+</ul></div></div></section>
+</main>
+
+<div class="lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image preview">
+  <div class="lightbox-dialog">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption">UI Components</span>
+      <button type="button" class="lightbox-close" id="lightbox-close">Close ✕</button>
+    </div>
+    <img id="lightbox-img" src="" alt=""/>
+  </div>
+</div>
+
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <span>Srulik Shriki <span class="footer-role">· UX/UI Design</span></span>
@@ -174,4 +234,21 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   carousel.querySelector('[data-prev]').addEventListener('click', () => { index = (index - 1 + slides.length) % slides.length; update(); });
   carousel.querySelector('[data-next]').addEventListener('click', () => { index = (index + 1) % slides.length; update(); });
   track.addEventListener('scroll', () => { const nearest = slides.reduce((best, slide, i) => Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? i : best, 0); index = nearest; count.textContent = `${index + 1} / ${slides.length}`; }, { passive: true });
-});</script></body></html>
+});
+const lightbox = document.getElementById('image-lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+document.querySelectorAll('[data-zoom-src]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    lightboxImg.src = btn.getAttribute('data-zoom-src');
+    lightboxImg.alt = btn.getAttribute('data-zoom-alt') || '';
+    lightboxCaption.textContent = btn.getAttribute('data-zoom-alt') || 'Image preview';
+    lightbox.classList.add('is-open');
+  });
+});
+const closeLightbox = () => { lightbox.classList.remove('is-open'); lightboxImg.src = ''; };
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox(); });
+</script></body></html>
